@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketLao — ໃບບິນການສັ່ງຊື້</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@100..900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple-dark:  #6B5BA0;
+      --purple:       #9B8EC7;
+      --purple-deep:  #3D2C6E;
+      --purple-light: #BDA6CE;
+      --cream:        #F5EFE6;
+      --cream2:       #EDE0D0;
+      --white:        #FFFDF9;
+      --text-dark:    #2B1F4A;
+      --text-mid:     #5A4A7A;
+      --text-muted:   #9585B5;
+      --green:        #2E9E74;
+      --green-light:  #E8F7F1;
+      --border:       rgba(155,142,199,0.25);
+      --radius:       14px;
+      --font:         'Noto Sans Lao', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 60px;
+    }
+
+    /* ── Top Bar ── */
+    .top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: .9rem;
+      font-weight: 700;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      transition: border-color .2s, color .2s;
+    }
+    .back-link:hover { border-color: var(--purple); color: var(--purple-dark); }
+
+    /* ── Receipt Card ── */
+    .receipt {
+      width: 100%;
+      max-width: 680px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 4px 40px rgba(107,91,160,0.14);
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .receipt-header {
+      background: linear-gradient(135deg, var(--purple-deep) 0%, #5C3D9E 55%, var(--purple-dark) 100%);
+      padding: 36px 40px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .receipt-header::before,
+    .receipt-header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .receipt-header::before {
+      width: 260px; height: 260px;
+      top: -80px; right: -60px;
+      background: rgba(245,239,230,0.07);
+    }
+    .receipt-header::after {
+      width: 140px; height: 140px;
+      bottom: -50px; left: 30px;
+      background: rgba(245,239,230,0.05);
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .header-logo-icon { font-size: 1.8rem; }
+    .header-logo-text {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .header-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(46,158,116,0.25);
+      border: 1.5px solid rgba(46,158,116,0.5);
+      border-radius: 50px;
+      padding: 6px 16px;
+      color: #7FFFD4;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #7FFFD4;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    .header-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .header-sub {
+      font-size: .88rem;
+      color: rgba(245,239,230,0.7);
+    }
+
+    /* ── Tear line ── */
+    .tear-line {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      position: relative;
+    }
+    .tear-line::before,
+    .tear-line::after {
+      content: '';
+      flex: 1;
+      border-top: 2.5px dashed var(--border);
+    }
+    .tear-circle-left,
+    .tear-circle-right {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--cream);
+      flex-shrink: 0;
+      margin: -14px -14px;
+      z-index: 1;
+    }
+    .tear-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      padding: 0 16px;
+      white-space: nowrap;
+      background: var(--white);
+      position: relative;
+      z-index: 2;
+      border-left: 2.5px dashed var(--border);
+      border-right: 2.5px dashed var(--border);
+      line-height: 2.8rem;
+    }
+
+    /* ── Body ── */
+    .receipt-body { padding: 28px 40px 36px; }
+
+    /* ── Order Meta ── */
+    .order-meta {
+      background: var(--cream);
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .meta-item {
+      padding: 12px 16px;
+    }
+    .meta-label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .meta-val {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .meta-val.order-id {
+      font-size: .9rem;
+      color: var(--purple-dark);
+      letter-spacing: 1px;
+    }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    /* ── Items ── */
+    .items-section { margin-bottom: 24px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-thumb {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--cream2), #D9CCEB);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      overflow: hidden;
+    }
+    .item-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-qty {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .item-price {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      white-space: nowrap;
+    }
+
+    /* ── Summary ── */
+    .summary-section { margin-bottom: 28px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: .9rem;
+      color: var(--text-mid);
+    }
+    .summary-row.discount { color: var(--green); }
+    .summary-row.total {
+      padding: 14px 0 0;
+      margin-top: 8px;
+      border-top: 2px solid var(--border);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+    .summary-row.total .total-amt {
+      font-size: 1.25rem;
+      color: var(--purple-dark);
+    }
+
+    /* ── QR Codes ── */
+    .qr-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 12px;
+      border-radius: 16px;
+      border: 2px dashed var(--border);
+    }
+    .qr-card.payment { background: #F0FBF7; border-color: rgba(46,158,116,0.35); }
+    .qr-card.entry   { background: linear-gradient(135deg, rgba(107,91,160,0.06), rgba(155,142,199,0.1)); border-color: var(--purple-light); }
+    .qr-img {
+      width: 140px; height: 140px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .qr-badge {
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+    .qr-card.payment .qr-badge { background: rgba(46,158,116,0.15); color: var(--green); }
+    .qr-card.entry   .qr-badge { background: rgba(107,91,160,0.12); color: var(--purple-dark); }
+    .qr-label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-align: center;
+      line-height: 1.5;
+    }
+    @media (max-width: 420px) {
+      .qr-row { grid-template-columns: 1fr; }
+      .qr-img { width: 160px; height: 160px; }
+    }
+
+    /* ── Note ── */
+    .receipt-note {
+      background: linear-gradient(135deg, rgba(107,91,160,0.06), rgba(155,142,199,0.1));
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: .82rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .receipt-note strong { color: var(--purple-dark); }
+
+    /* ── Action Buttons ── */
+    .action-row {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-print {
+      flex: 1;
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-dark));
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 4px 16px rgba(107,91,160,0.35);
+    }
+    .btn-print:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-print:active { transform: scale(.98); }
+    .btn-home {
+      flex: 1;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--purple-dark);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .2s;
+    }
+    .btn-home:hover { border-color: var(--purple); }
+
+    /* ── Footer ── */
+    .receipt-footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: .8rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ── No Order State ── */
+    .no-order {
+      text-align: center;
+      padding: 60px 40px;
+    }
+    .no-order-icon { font-size: 4rem; margin-bottom: 16px; }
+    .no-order-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .no-order-sub {
+      font-size: .88rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-bar, .action-row, .receipt-footer { display: none !important; }
+      .receipt {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 520px) {
+      .receipt-header { padding: 28px 24px 22px; }
+      .receipt-body { padding: 22px 24px 28px; }
+      .order-meta { gap: 8px; }
+      .action-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="javascript:history.back()" class="back-link">← ກັບໜ້າຫຼັກ</a>
+  </div>
+
+  <div class="receipt" id="receiptCard">
+    <!-- Content injected by JS -->
+  </div>
+
+  <div class="receipt-footer">
+    TicketLao © 2026 — ຂໍຂອບໃຈທີ່ໃຊ້ບໍລິການ 🎫<br/>
+    ສອບຖາມ: TicketLao Support
+  </div>
+
+  <script>
+    const fmt = n => n === 0 ? "ຟຣີ" : n.toLocaleString() + " ກີບ";
+
+    const order = JSON.parse(localStorage.getItem("ticketlao_order") || "null");
+    const card  = document.getElementById("receiptCard");
+
+    if (!order) {
+      card.innerHTML = `
+        <div class="no-order">
+          <div class="no-order-icon">🎫</div>
+          <div class="no-order-title">ບໍ່ພົບຂໍ້ມູນການສັ່ງຊື້</div>
+          <div class="no-order-sub">ທ່ານຍັງບໍ່ໄດ້ສ້າງການສັ່ງຊື້ ຫຼື ລິ້ງໝົດອາຍຸແລ້ວ</div>
+          <button class="btn-home" onclick="window.location.href='index.html?opencart=1'" style="display:inline-flex;max-width:200px;margin:0 auto;">← ກັບໜ້າຫຼັກ</button>
+        </div>
+      `;
+    } else {
+      const discountAmt = Math.round(order.subtotal * order.discount);
+      const hasDiscount = order.discount > 0;
+
+      const itemsHTML = order.items.map(item => {
+        const thumb = item.image
+          ? `<div class="item-thumb"><img src="${item.image}" alt="${item.name}"></div>`
+          : `<div class="item-thumb">${item.emoji || "🎫"}</div>`;
+        return `
+          <div class="item-row">
+            ${thumb}
+            <div class="item-info">
+              <div class="item-name">${item.name}</div>
+              <div class="item-qty">× ${item.qty} ໃບ · ${fmt(item.price)} / ໃບ</div>
+            </div>
+            <div class="item-price">${fmt(item.price * item.qty)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const discountRow = hasDiscount ? `
+        <div class="summary-row discount">
+          <span>🏷 ສ່ວນຫຼຸດ ${(order.discount * 100)}% (${order.couponCode})</span>
+          <span>- ${fmt(discountAmt)}</span>
+        </div>
+      ` : "";
+
+      card.innerHTML = `
+        <!-- Header -->
+        <div class="receipt-header" style="text-align:center;">
+          <div class="header-title">ໃບບິນການສັ່ງຊື້</div>
+          <div class="header-sub">ກະລຸນາຮັກສາໃບບິນນີ້ ເພື່ອໃຊ້ຢືນຢັນໃນງານ</div>
+        </div>
+
+        <!-- Tear line -->
+        <div class="tear-line">
+          <div class="tear-circle-left"></div>
+          <span class="tear-label">✂ ຕັດຢູ່ນີ້</span>
+          <div class="tear-circle-right"></div>
+        </div>
+
+        <!-- Body -->
+        <div class="receipt-body">
+
+          <!-- Order Meta -->
+          <div class="order-meta">
+            <div class="meta-item">
+              <div class="meta-label">ຊື່ລູກຄ້າ</div>
+              <div class="meta-val">${order.customerName}</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">ເບີໂທ</div>
+              <div class="meta-val">${order.customerPhone}</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">ວັນ-ເວລາ</div>
+              <div class="meta-val" style="font-size:.82rem;">${order.date}</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">ໝາຍເລກໃບບິນ</div>
+              <div class="meta-val order-id">${order.orderId}</div>
+            </div>
+          </div>
+
+          <!-- Items -->
+          <div class="items-section">
+            <div class="section-title">🎟 ລາຍການປີ້</div>
+            ${itemsHTML}
+          </div>
+
+          <!-- Summary -->
+          <div class="summary-section">
+            <div class="section-title">💰 ສະຫຼຸບລາຄາ</div>
+            <div class="summary-row">
+              <span>ລວມ (${order.items.reduce((s,i)=>s+i.qty,0)} ໃບ)</span>
+              <span>${fmt(order.subtotal)}</span>
+            </div>
+            ${discountRow}
+            <div class="summary-row total">
+              <span>ລວມທັງໝົດ</span>
+              <span class="total-amt">${fmt(order.total)}</span>
+            </div>
+          </div>
+
+          <!-- QR Code -->
+          <div class="section-title" style="margin-bottom:14px;">📱 QR Code ຊຳລະເງິນ</div>
+          <div class="qr-card payment" style="margin-bottom:28px;">
+            <span class="qr-badge">ຊຳລະເງິນ</span>
+            <img class="qr-img" src="picture/QR%20code.jpg" alt="QR ຊຳລະເງິນ">
+            <div class="qr-label">ສະແກນເພື່ອຊຳລະເງິນ</div>
+          </div>
+
+          <!-- Note -->
+          <div class="receipt-note">
+            📌 <strong>ໝາຍເຫດ:</strong> ກະລຸນາ Screenshot ຫຼື Print ໃບບິນນີ້ ເພື່ອຢືນຢັນ Entry ໃນງານ.<br/>
+            ❗ ປີ້ບໍ່ສາມາດ Refund ຫຼື ໂອນໄດ້ ຫຼັງຈາກການຊຳລະ.
+          </div>
+
+          <!-- Actions -->
+          <div class="action-row">
+            <button class="btn-print" onclick="window.print()">🖨 ພິມໃບບິນ</button>
+            <button class="btn-home" onclick="window.location.href='index.html?opencart=1'">← ຍ້ອນກັບ</button>
+          </div>
+
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

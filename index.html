@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketLao — ຮ້ານຂາຍປີ້ອອນລາຍ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">🎫</span>
+        <span class="logo-text">TicketLao</span>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartToggle">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">ຊື້ປີ້ງ່າຍ<br/><em>BY:TicketLao</em></h1>
+      <p class="hero-sub">ເລືອກງານ · ເພີ່ມກະຕ່າ · ຈ່າຍໄດ້ທັນທີ</p>
+    </div>
+    <div class="hero-blob"></div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filter-bar">
+    <div class="container">
+      <button class="filter-pill active" data-cat="all">ທັງໝົດ</button>
+      <button class="filter-pill" data-cat="concert">ດົນຕີ</button>
+      <button class="filter-pill" data-cat="sport">ກິລາ</button>
+      <button class="filter-pill" data-cat="food">ອາຫານ</button>
+      <button class="filter-pill" data-cat="tech">ເທັກໂນໂລຊີ</button>
+      <button class="filter-pill" data-cat="culture">ວັດທະນະທຳ</button>
+      <button class="filter-pill" data-cat="education">ການສຶກສາ</button>
+      <button class="filter-pill" data-cat="competition">ການແຂ່ງຂັນ</button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <main class="container products-section">
+    <h2 class="section-title">ລາຍການປີ້ທັງໝົດ</h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 ກະຕ່າຂອງຂ້ອຍ</h3>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">ຍັງບໍ່ມີລາຍການ</div>
+    </div>
+    <div class="coupon-box">
+      <input type="text" id="couponInput" placeholder="ລະຫັດສ່ວນຫຼຸດ (ລອງ: 6767)" />
+      <button id="applyCoupon">ໃຊ້</button>
+    </div>
+    <p class="coupon-msg" id="couponMsg"></p>
+    <div class="cart-summary">
+      <div class="summary-row"><span>ລວມ</span><span id="subtotalLabel">0 ກີບ</span></div>
+      <div class="summary-row discount-row" id="discountRow" style="display:none">
+        <span>ສ່ວນຫຼຸດ</span><span id="discountLabel">0 ກີບ</span>
+      </div>
+      <div class="summary-row total-row"><span>ລວມທັງໝົດ</span><span id="totalLabel">0 ກີບ</span></div>
+    </div>
+    <form class="customer-form" id="customerForm">
+      <h4>ຂໍ້ມູນລູກຄ້າ</h4>
+      <input type="text" id="custName" placeholder="ຊື່ ແລະ ນາມສະກຸນ" required />
+      <input type="tel" id="custPhone" placeholder="ເບີໂທ (ຕ.ຢ: 020XXXXXXXX)" required />
+      <button type="submit" class="checkout-btn" id="checkoutBtn">ດຳເນີນການຊຳລະ →</button>
+    </form>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-icon">🎫</span>
+        <span class="footer-logo-text">TicketLao</span>
+        <p class="footer-tagline">ຊື້ປີ້ງ່າຍ · ປອດໄພ · ໄວ</p>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-title">ຕິດຕໍ່ພວກເຮົາ</div>
+        <div class="footer-contact-item">📞 <span>020 XX XXX XXX</span></div>
+        <div class="footer-contact-item">✉️ <span>info@ticketlao.com</span></div>
+        <div class="footer-contact-item">📍 <span>ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">TicketLao © 2026 — ສະຫງວນລິຂະສິດທຸກຢ່າງ</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketLao — ລາຍລະອຽດງານ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="javascript:history.back()" class="back-btn">← ກັບຄືນ</a>
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">🎫</span>
+          <span class="logo-text">TicketLao</span>
+        </a>
+      </div>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="window.location.href='index.html'" id="detailCartBtn">
+          🛒 <span id="detailCartBadge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BANNER -->
+  <div class="event-banner" id="eventBanner">
+    <div class="banner-blob b1"></div>
+    <div class="banner-blob b2"></div>
+    <div class="banner-inner">
+      <div class="banner-emoji-box" id="bannerEmoji">🎫</div>
+      <div class="banner-info">
+        <span class="banner-cat" id="bannerCat">ໝວດ</span>
+        <h1 class="banner-title" id="bannerTitle">ຊື່ງານ</h1>
+        <div class="banner-meta">
+          <div class="banner-meta-item">📅 <strong id="bannerDate">—</strong></div>
+          <div class="banner-meta-item">📍 <strong id="bannerVenue">—</strong></div>
+          <div class="banner-meta-item">💰 <strong id="bannerPrice">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrap">
+
+    <!-- LEFT -->
+    <div>
+      <!-- ກ່ຽວກັບງານ -->
+      <div class="detail-card">
+        <div class="detail-card-title">📋 ກ່ຽວກັບງານ</div>
+        <p class="desc-text" id="eventDesc">ກຳລັງໂຫຼດ...</p>
+      </div>
+
+      <!-- ຂໍ້ມູນງານ -->
+      <div class="detail-card">
+        <div class="detail-card-title">ℹ️ ຂໍ້ມູນງານ</div>
+        <div class="info-grid" id="infoGrid"></div>
+      </div>
+
+      <!-- ສະຖານທີ -->
+      <div class="detail-card">
+        <div class="detail-card-title">📍 ສະຖານທີ່ຈັດງານ</div>
+        <div class="map-placeholder">
+          <span>🗺</span>
+          <span id="mapVenue">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="sticky-wrap">
+        <div class="buy-card">
+          <div class="buy-card-title">🛒 ຊື້ປີ້</div>
+          <div class="price-display">
+            <div class="price-label">ລາຄາຕໍ່ໃບ</div>
+            <div class="price-val" id="buyPrice">—</div>
+            <div class="price-per">ກີບ / ຄົນ</div>
+          </div>
+
+          <div class="qty-row">
+            <span class="qty-label">ຈຳນວນ</span>
+            <div class="qty-ctrl">
+              <button class="qty-btn-big" onclick="changeQty(-1)">−</button>
+              <span class="qty-display" id="qtyDisplay">1</span>
+              <button class="qty-btn-big" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="total-row-buy">
+            <span class="total-label-buy">ລວມທັງໝົດ</span>
+            <span class="total-val-buy" id="buyTotal">—</span>
+          </div>
+
+          <button class="add-cart-btn" onclick="addToCart()">🛒 ເພີ່ມລົງກະຕ່າ</button>
+          <button class="follow-btn" id="followBtn" onclick="toggleFollow()">🔔 ຕິດຕາມງານ</button>
+
+          <div class="org-box">
+            <div class="org-avatar">🏢</div>
+            <div>
+              <div class="org-name" id="orgName">ຜູ້ຈັດງານ</div>
+              <div class="org-label">ຜູ້ຈັດງານ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">✅ ເພີ່ມລົງກະຕ່າສຳເລັດ!</div>
+
+  <script src="script.js"></script>
+  <script>
+    function updateDetailCartBadge() {
+      const fromDetail = JSON.parse(sessionStorage.getItem("tl_cart") || "[]");
+      const fromMain   = JSON.parse(sessionStorage.getItem("tl_main_cart") || "[]");
+      const total = [...fromDetail, ...fromMain].reduce((s, i) => s + i.qty, 0);
+      document.getElementById("detailCartBadge").textContent = total;
+    }
+    updateDetailCartBadge();
+    window.addEventListener("storage", updateDetailCartBadge);
+
+    const _origAddToCart = window.addToCart;
+    window.addToCart = function() {
+      _origAddToCart && _origAddToCart();
+      updateDetailCartBadge();
+    };
+  </script>
+
+</body>
+</html>
